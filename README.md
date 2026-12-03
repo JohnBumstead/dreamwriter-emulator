@@ -4,6 +4,20 @@ A browser emulator for the NTS DreamWriter family of portable computers, by [Joh
 
 [Run it in your browser](https://johnbumstead.github.io/dreamwriter-emulator/)
 
+## Please read
+
+### ROMs
+
+No ROM images are included in this repository. ROM dumps are available online for those who want to search for them.
+
+### About model names
+
+The model name the emulator shows is approximate. It auto-detects the model from the ROM and builds matching hardware, so a ROM running under a given model does **not** mean that image works on that real machine.
+
+### ROM export and burning
+
+ROM burning is mostly untested. **Export Exact Image** is byte-identical to the loaded ROM, and that is the one to use if you ever write a chip you will power on. **Export ROM With Files Included** packs files into unused space that a real DreamWriter ignores, so that export especially may not work on a real machine. It is meant mainly for use within this emulator — for example, sending programs or files to a friend.
+
 ![The DreamWriter Emulator, showing the LCD, keyboard, and the ROM, input, and output tools](docs/images/emulator.png)
 
 ## What it is
@@ -54,18 +68,6 @@ The **Printer / Serial Output** panel captures what the machine sends to the pri
 ## Getting started
 
 [Run it in your browser](https://johnbumstead.github.io/dreamwriter-emulator/), or download [`DreamWriter.html`](DreamWriter.html) from this repository and open it locally. Then use **Import ROM** to load a ROM image. The emulator accepts 512KB or 1MB images (`.bin`, `.ic303`, `.rom`, or a `.zip` containing one).
-
-## ROMs
-
-No ROM images are included in this repository. ROM dumps are available online for those who want to search for them.
-
-## About model names
-
-The model name the emulator shows is approximate. It auto-detects the model from the ROM and builds matching hardware, so a ROM running under a given model does **not** mean that image works on that real machine.
-
-## ROM export and burning
-
-ROM burning is mostly untested. **Export Exact Image** is byte-identical to the loaded ROM, and that is the one to use if you ever write a chip you will power on. **Export ROM With Files Included** packs files into unused space that a real DreamWriter ignores, so that export especially may not work on a real machine. It is meant mainly for use within this emulator — for example, sending programs or files to a friend.
 
 ## Video
 
