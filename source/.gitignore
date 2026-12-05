@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.ic303
+*.bin
+*.nvram
+public/rom/
+roms/
+*.zip
+local/
+.vite/
+*.rom

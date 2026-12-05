@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DreamWriter 325</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      try {
+        if (localStorage.getItem("dreamwriter325-double-tall") === "1") {
+          document.documentElement.classList.add("double-tall");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="lcd-frame" id="lcd-frame">
+      <div class="lcd-mark" aria-hidden="true">
+        <span>DreamWriter</span>
+        <svg class="lcd-swoosh" viewBox="0 0 340 32" focusable="false">
+          <path d="M6 18 C 78 34, 170 30, 248 16 C 286 8, 314 12, 334 4" fill="none" stroke="#d2232a" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M250 16 C 286 22, 316 16, 336 6" fill="none" stroke="#d2232a" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <canvas id="lcd" width="480" height="64" aria-label="DreamWriter LCD"></canvas>
+    </div>
+    <p id="toast" class="toast" hidden></p>
+
+    <main>
+      <header class="identity">
+        <div class="brand">
+          <span class="mark">NTS</span>
+          <div>
+            <h1>DreamWriter</h1>
+            <p id="spec">NEC V20 · 480×64 LCD</p>
+          </div>
+        </div>
+        <div class="view-bar" aria-label="Display and sound">
+          <button id="double-tall" class="tile" type="button" aria-pressed="false">Double Tall</button>
+          <label class="vol tile">Volume <input id="volume" type="range" min="0" max="100" value="40" /></label>
+          <button id="mute" class="tile" type="button" aria-pressed="false">Sound On</button>
+        </div>
+      </header>
+
+      <section class="keys" aria-label="Keyboard">
+        <div id="bezel" class="bezel"></div>
+        <div id="board" class="board"></div>
+        <p class="key-caption">Click a cyan CTRL or green ALT key to latch it, then the next key. Double-click locks it. Shift and Caps work the same way. The strip under the screen sends that pair too.</p>
+      </section>
+
+      <div class="desk">
+        <div class="desk-col">
+        <section class="card machine" aria-labelledby="machine-title">
+          <h2 id="machine-title">Select ROM And DreamWriter Model</h2>
+          <div class="actions">
+            <label class="field">
+              <span>ROM</span>
+              <select id="rom-select" aria-label="ROM library"></select>
+            </label>
+            <div id="model-slot"></div>
+            <input id="rom-file" type="file" accept=".bin,.ic303,.rom,.zip,application/zip" multiple hidden />
+          </div>
+          <div class="rom-actions">
+            <button id="power" type="button">Power On / Off</button>
+            <button id="reset" type="button">Restart (Clear Memory)</button>
+            <button id="delete-rom" type="button">Delete ROM</button>
+            <button id="library-export" type="button">Export Library</button>
+            <button id="duplicate-rom" type="button">Duplicate ROM</button>
+            <button id="rename-rom" type="button">Rename ROM</button>
+            <button id="library-import-btn" type="button">Import Library</button>
+            <input id="library-import" type="file" accept=".zip,application/zip" hidden />
+          </div>
+          <p id="hash" class="model-line">No ROM loaded.</p>
+        </section>
+
+        <section class="card io" aria-labelledby="io-title">
+          <h2 id="io-title">Input / Output</h2>
+          <textarea id="paste" rows="6" spellcheck="false" aria-label="Text to type or install">10 PRINT "HELLO"</textarea>
+          <div class="io-actions">
+            <div class="io-col">
+              <button id="import-box" type="button">Import Text File To Text Box</button>
+              <input id="import-box-file" type="file" accept=".txt,.bas,.text" hidden />
+              <button id="download-box" type="button">Download Text Box To Text File</button>
+              <button id="type-paste" type="button">Type Text Box To DreamWriter</button>
+            </div>
+            <div class="io-col">
+              <button id="download-open" type="button">Download File From DreamWriter's Storage</button>
+              <button id="install-paste" type="button">Upload Text Box To DreamWriter's Storage</button>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <div class="desk-col">
+        <section class="card rom" aria-labelledby="rom-tools-title">
+          <h2 id="rom-tools-title">ROM Import / Export</h2>
+          <p class="hint">Import ROM adds a ROM image to your library. Export Exact Image saves the ROM unchanged. Export ROM With Files Included saves a copy with the files in DreamWriter's storage packed into the chip's unused space, and they're restored automatically on Restart (Clear Memory) in this emulator.</p>
+          <div class="actions">
+            <button id="import-rom" type="button">Import ROM</button>
+            <button id="export-rom" type="button">Export Exact Image</button>
+            <button id="export-mod" type="button">Export ROM With Files Included</button>
+          </div>
+          <p id="export-note" class="hint"></p>
+        </section>
+        <section class="card io-output" aria-labelledby="output-title">
+          <h2 id="output-title">Printer / Serial Output</h2>
+          <div class="output-bar">
+            <div class="seg" role="group" aria-label="Which output to show">
+              <button id="out-both" type="button" aria-pressed="true">Both</button>
+              <button id="out-printer" type="button" aria-pressed="false">Printer</button>
+              <button id="out-serial" type="button" aria-pressed="false">Serial</button>
+            </div>
+            <p id="out-counts" class="out-counts">Printer 0 bytes · Serial 0 bytes</p>
+          </div>
+          <div id="live-out" class="live-out" role="log" aria-live="polite"></div>
+          <div class="actions">
+            <button id="download-capture" type="button">Download Printer/Serial Capture</button>
+            <button id="clear-capture" type="button">Clear</button>
+          </div>
+        </section>
+
+        </div>
+      </div>
+    </main>
+    <div id="rename-rom-picker" class="picker" hidden>
+      <div id="rename-rom-dialog" class="picker-card" role="dialog" aria-modal="true" aria-labelledby="rename-rom-title">
+        <h2 id="rename-rom-title">Rename ROM</h2>
+        <label class="stack" for="rename-rom-name">Display name
+          <input id="rename-rom-name" type="text" autocomplete="off" spellcheck="false" maxlength="80" aria-describedby="rename-rom-status" />
+        </label>
+        <p id="rename-rom-status" class="hint"></p>
+        <div class="actions">
+          <button id="rename-rom-save" type="button" disabled>Save</button>
+          <button id="rename-rom-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="delete-rom-picker" class="picker" hidden>
+      <div id="delete-rom-dialog" class="picker-card" role="dialog" aria-modal="true" aria-labelledby="delete-rom-title">
+        <h2 id="delete-rom-title">Delete ROM</h2>
+        <p id="delete-rom-text" class="hint"></p>
+        <div class="actions">
+          <button id="delete-rom-go" type="button">Delete</button>
+          <button id="delete-rom-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="restart-picker" class="picker" hidden>
+      <div id="restart-dialog" class="picker-card" role="dialog" aria-modal="true" aria-labelledby="restart-title">
+        <h2 id="restart-title">Restart (Clear Memory)</h2>
+        <p class="hint">This clears DreamWriter's memory, including stored files. Restart?</p>
+        <div class="actions">
+          <button id="restart-go" type="button">Restart</button>
+          <button id="restart-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="upload-picker" class="picker" hidden>
+      <div id="upload-dialog" class="picker-card" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+        <h2 id="upload-title">Upload Text Box To DreamWriter's Storage</h2>
+        <label class="stack" for="upload-name">File name
+          <input id="upload-name" type="text" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="upload-rule" />
+        </label>
+        <p id="upload-rule" class="hint">1–8 letters, digits, or underscores, then an optional dot and 1–3 letters or digits. Example: HELLO.BAS. A name with no extension is stored as .TXT.</p>
+        <p id="upload-status" class="hint"></p>
+        <div class="actions">
+          <button id="upload-go" type="button" disabled>Upload</button>
+          <button id="upload-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="download-picker" class="picker" hidden>
+      <div id="download-dialog" class="picker-card" role="dialog" aria-modal="true" aria-labelledby="download-title">
+        <h2 id="download-title">Download File From DreamWriter's Storage</h2>
+        <p id="download-empty" class="hint">No files in DreamWriter's storage yet</p>
+        <ul id="download-list" class="picker-list" role="listbox" tabindex="0" aria-label="Stored files" hidden></ul>
+        <p class="picker-keys">Arrow keys choose a file. Enter or double-click saves it. Esc closes.</p>
+        <div class="actions">
+          <button id="download-save" type="button">Save</button>
+          <button id="download-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -75,9 +75,32 @@ John's overview of the DreamWriter and the ROM situation is here:
 
 https://www.youtube.com/watch?v=x6M6TuwWKDo&t=872s
 
+## Building from source
+
+The Vite project that produces the standalone page is in the [`source/`](source/) folder.
+
+You need [Node.js](https://nodejs.org) 20 or newer. In `source/`:
+
+```bash
+npm install
+npm run dev          # local development server
+npm run build        # Vite production build
+npm run standalone   # writes a single HTML file to dist/DreamWriter325.html
+```
+
+`npm test` boots a ROM in a headless check and needs a path to your own image, for example:
+
+```bash
+npm test -- /path/to/your-rom.bin
+```
+
+No ROM images are included in this repository; you supply your own. The GitHub Pages site serves the prebuilt `index.html` at the repository root, not a fresh build from `source/`.
+
 ## Credits
 
-Hardware documentation comes from MAME's `nakajies.cpp` driver and its authors.
+Hardware documentation comes from MAME's `nakajies.cpp` driver and its authors. MAME is licensed under the GNU General Public License v2.0 or later, which is compatible with this project's GPL-3.0 license.
+
+The on-screen DreamWriter wordmark uses the Yellowtail typeface by Brian J. Bonislawsky (Astigmatic), embedded in `source/src/style.css` and licensed under the Apache License 2.0.
 
 The source repository for this project is [github.com/JohnBumstead/dreamwriter-emulator](https://github.com/JohnBumstead/dreamwriter-emulator).
 
