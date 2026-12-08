@@ -1,5 +1,5 @@
 // Produce one HTML file with the script and stylesheet inlined.
-// Open dist/DreamWriter325.html from Finder. No dev server and no ROM inside.
+// The result, dist/DreamWriter.html, opens in any modern browser. No dev server and no ROM inside.
 
 import { build } from "vite";
 import { readFileSync, renameSync, rmSync, statSync } from "node:fs";
@@ -9,7 +9,7 @@ import { sha1Hex, EXPECTED_SHA1, ROM_SIZE } from "../src/files.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = resolve(root, "dist");
-const outFile = resolve(outDir, "DreamWriter325.html");
+const outFile = resolve(outDir, "DreamWriter.html");
 
 rmSync(outDir, { recursive: true, force: true });
 

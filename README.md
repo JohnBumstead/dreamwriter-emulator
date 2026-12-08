@@ -16,15 +16,15 @@ The model name the emulator shows is approximate. It auto-detects the model from
 
 ### ROM export and burning
 
-ROM burning is mostly untested. **Export Exact Image** is byte-identical to the loaded ROM, and that is the one to use if you ever write a chip you will power on. **Export ROM With Files Included** packs files into unused space that a real DreamWriter ignores, so that export especially may not work on a real machine. It is meant mainly for use within this emulator — for example, sending programs or files to a friend.
+ROM burning is mostly untested. **Export Exact Image** is byte-identical to the loaded ROM, and that is the one to use if you ever write a chip you will power on. **Export ROM With Files Included** packs files into unused space that a real DreamWriter ignores, so that export especially may not work on a real machine. It is meant mainly for use within this emulator — for example, to share programs and files with someone else running the emulator.
 
 ![The DreamWriter Emulator, showing the LCD, keyboard, and the ROM, input, and output tools](docs/images/emulator.png)
 
 ## What it is
 
-This is a standalone web app that emulates NTS DreamWriter portable computers in your browser. It covers the 325 (v1.02, v1.03, and v2.0 BASIC), T100, T400, 450, and T200, plus the rebadged Walther ES-210, Dator 3000, and Nakajima ES-210. The Windows CE model is not included.
+This is a standalone web app that emulates NTS DreamWriter portable computers in your browser. It covers the 325 (v1.02, v1.03, and v2.0 BASIC), T100, T400, 450, and T200, plus the Walther ES-210 and Dator 3000 rebadges and Nakajima's own ES-210. The Windows CE–based DreamWriter IT is not included.
 
-It is built on the hardware documentation in MAME's `nakajies.cpp` driver. The machines it emulates use an NEC V20 CPU. Most models have a 480×64 LCD; the T200 uses a taller 480×128 display. On the 325 family that means 128KB of SRAM and a 512KB ROM. The T100 is similar, without a PC Card. The T400, 450, and T200 have 256KB of SRAM and a ROM up to 1MB. The T200's floppy controller is not emulated. The DreamWriter 225 (an Amstrad NC100) uses a Z80 instead of a V20, and this emulator cannot run it.
+It is built on the hardware documentation in MAME's `nakajies.cpp` driver. The machines it emulates use an NEC V20 CPU. Most models have a 480×64 LCD; the T200 uses a taller 480×128 display. The 325 family has 128KB of SRAM, a 512KB ROM, and a PC Card slot. The T100 is similar, without a PC Card. The T400, 450, and T200 have 256KB of SRAM and a ROM up to 1MB. The T200's floppy controller is not emulated. The DreamWriter 225 (an Amstrad NC100) uses a Z80 instead of a V20, and this emulator cannot run it.
 
 ## Why emulate a DreamWriter
 
@@ -38,7 +38,7 @@ A DreamWriter is a small, self-contained portable computer with its own word pro
 
 Under **Select ROM And DreamWriter Model** you can import, export, duplicate, and rename images in your library:
 
-- **Import ROM** and **Import Library**
+- **Import Library**
 - **Export Library**
 - **Duplicate ROM**
 - **Rename ROM**
@@ -71,7 +71,7 @@ The **Printer / Serial Output** panel captures what the machine sends to the pri
 
 ## Video
 
-John's overview of the DreamWriter and the ROM situation is here:
+My video overview of the DreamWriter and the ROM situation is here:
 
 https://www.youtube.com/watch?v=x6M6TuwWKDo&t=872s
 
@@ -85,20 +85,20 @@ You need [Node.js](https://nodejs.org) 20 or newer. In `source/`:
 npm install
 npm run dev          # local development server
 npm run build        # Vite production build
-npm run standalone   # writes a single HTML file to dist/DreamWriter325.html
+npm run standalone   # writes a single HTML file to dist/DreamWriter.html
 ```
 
-`npm test` boots a ROM in a headless check and needs a path to your own image, for example:
+`npm test` boots a ROM in a headless check. Both arguments are optional: the ROM path defaults to `/tmp/dw/nts_325_basic.ic303`, and the duration defaults to 3 seconds. For example:
 
 ```bash
-npm test -- /path/to/your-rom.bin
+npm test -- /path/to/your-rom.bin 5
 ```
 
 No ROM images are included in this repository; you supply your own. The GitHub Pages site serves the prebuilt `index.html` at the repository root, not a fresh build from `source/`.
 
 ## Credits
 
-Hardware documentation comes from MAME's `nakajies.cpp` driver and its authors. MAME is licensed under the GNU General Public License v2.0 or later, which is compatible with this project's GPL-3.0 license.
+Hardware documentation comes from MAME's [`nakajies.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/nakajima/nakajies.cpp) driver. The driver file is licensed BSD-3-Clause, copyright Wilbert Pol and Sandro Ronco.
 
 The on-screen DreamWriter wordmark uses the Yellowtail typeface by Brian J. Bonislawsky (Astigmatic), embedded in `source/src/style.css` and licensed under the Apache License 2.0.
 
